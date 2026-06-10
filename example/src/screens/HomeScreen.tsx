@@ -37,6 +37,10 @@ export function HomeScreen() {
           title="AdConsent Screen"
           onPress={() => navigation.navigate("AdConsentScreen")}
         />
+        <ListItem
+          title="Test Cases Screen"
+          onPress={() => navigation.navigate("TestCasesScreen")}
+        />
       </ScrollView>
     </View>
   );

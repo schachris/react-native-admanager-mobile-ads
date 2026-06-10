@@ -69,8 +69,8 @@
       "targetSdk": 34,
       "compileSdk": 34,
       "buildTools": "34.0.0",
-      "googleMobileAds": "23.1.0",
-      "googleUmp": "2.2.0"
+      "googleMobileAds": ">=23.1.0",
+      "googleUmp": ">=2.2.0"
     }
   },
   "devDependencies": {

@@ -37,16 +37,25 @@ export function LogBox({ logs: log }: { logs: any[] }) {
     <View style={styles.logBox}>
       <ScrollView ref={scrollRef} style={{ height: 260 }} scrollEnabled>
         {log.map((logInfo, i) => {
-          return (
-            <Text
-              selectable
-              selectionColor={"#45342155"}
+          return logInfo === "\n" ? (
+            <View
               key={i}
-              style={styles.text}
-            >
-              {typeof logInfo === "string" ? logInfo : JSON.stringify(logInfo)}
-              {logInfo === "\n" ? "" : "\n"}
-            </Text>
+              style={{
+                height: 1,
+                width: "100%",
+                backgroundColor: "lightgray",
+                marginVertical: 4
+              }}
+            />
+          ) : (
+            <View key={i} style={{ marginBottom: 4 }}>
+              <Text selectable selectionColor={"#45342155"} style={styles.text}>
+                {typeof logInfo === "string"
+                  ? logInfo
+                  : JSON.stringify(logInfo)}
+                {/* {logInfo === "\n" ? "" : "\n"} */}
+              </Text>
+            </View>
           );
         })}
       </ScrollView>

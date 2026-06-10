@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from "react";
 
-import { Text, type StyleProp, type ViewStyle } from "react-native";
+import { Text, View, type StyleProp, type ViewStyle } from "react-native";
 
 import {
   AdAssets,
@@ -10,6 +10,7 @@ import {
 import { VisibilityAwareView } from "react-native-visibility-aware-view";
 
 import type { AdQueueLoader } from "../../../src/AdQueueLoader";
+import { AdDebugView } from "./AdDebugView";
 
 export type CustomNativeAdProps<AdFormatType extends AdAssets, Targeting> = {
   children?: (
@@ -55,15 +56,33 @@ export function CustomNativeAd<AdFormatType extends AdAssets, Targeting>(
     identifier
   });
 
+  const adSpecification = adLoader.getSpecification();
+
   return (
-    <VisibilityAwareView
-      minVisibleArea={0.5}
-      style={style}
-      onBecomeVisible={onBecomeVisible}
-      onBecomeInvisible={onBecomeInvisible}
-    >
-      <Text>visible: {String(visible)}</Text>
-      {children?.({ visible, ...customAdProps })}
-    </VisibilityAwareView>
+    <View>
+      <VisibilityAwareView
+        minVisibleArea={0.5}
+        style={style}
+        onBecomeVisible={onBecomeVisible}
+        onBecomeInvisible={onBecomeInvisible}
+      >
+        <Text>visible: {String(visible)}</Text>
+        {children?.({ visible, ...customAdProps })}
+      </VisibilityAwareView>
+      <AdDebugView
+        error={customAdProps.error}
+        adUnitId={adSpecification.adUnitId}
+        state={customAdProps.state}
+        adId={customAdProps.id}
+        targeting={adLoader.getOptions()?.targeting}
+        usedTargeting={customAdProps.targeting}
+        tracker={customAdProps.tracker}
+        formatId={adSpecification.formatIds[0]!}
+        renew={customAdProps.renew}
+        click={customAdProps.click}
+        outdated={customAdProps.outdated}
+        adVisible={visible}
+      />
+    </View>
   );
 }
