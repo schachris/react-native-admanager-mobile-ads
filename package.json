@@ -1,6 +1,6 @@
 {
   "name": "react-native-admanager-mobile-ads",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "A wrapper around Google Ad Manager - Mobile Ads SDK for extreme flexibility",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
