@@ -1,4 +1,4 @@
-import type { Double } from "react-native/Libraries/Types/CodegenTypes";
+import type { CodegenTypes } from "react-native";
 
 export enum GADAdapterStatusState {
   NotReady = 0,
@@ -63,19 +63,19 @@ export type GADAdRequestOptions<T = Record<string, string>> = {
 type GADAdapterStatus = {
   description: string;
   state: GADAdapterStatusState;
-  latency: Double;
+  latency: CodegenTypes.Double;
 };
 
 export type GADInitializationStatus = {
   [adapterName: string]: GADAdapterStatus;
 };
 
-export type GADNativeAdImageProps = {
+export type GADNativeAdImageProps = Readonly<{
   uri: string;
-  width: number;
-  height: number;
-  scale: number;
-};
+  width: CodegenTypes.Float;
+  height: CodegenTypes.Float;
+  scale: CodegenTypes.Float;
+}>;
 
 export enum AdState {
   Error = -1,
@@ -87,3 +87,20 @@ export enum AdState {
   Clicked = 5,
   Outdated = 6
 }
+
+export type AdAssets = { [key: string]: string | GADNativeAdImageProps };
+
+export type AdDetails<AdFormatType extends AdAssets = AdAssets> = {
+  formatId: string;
+  responseInfo: { [key: string]: Object };
+  assets: AdFormatType;
+  assetKeys: keyof AdFormatType;
+};
+
+export type AdLoaderDetails<AdFormatType extends AdAssets = AdAssets> = {
+  id: string;
+  adUnitId: string;
+  formatIds: string[];
+  state: AdState;
+  ad?: AdDetails<AdFormatType>;
+};

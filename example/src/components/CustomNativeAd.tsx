@@ -3,9 +3,9 @@ import React, { useCallback, useState } from "react";
 import { Text, View, type StyleProp, type ViewStyle } from "react-native";
 
 import {
-  AdAssets,
-  CustomNativeAdHookReturnType,
-  useVisibleCustomNativeAd
+  useVisibleCustomNativeAd,
+  type AdAssets,
+  type CustomNativeAdHookReturnType
 } from "react-native-admanager-mobile-ads";
 import { VisibilityAwareView } from "react-native-visibility-aware-view";
 

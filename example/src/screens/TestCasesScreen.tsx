@@ -5,19 +5,19 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
-  StyleProp,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
-  ViewStyle
+  type ViewStyle
 } from "react-native";
 import {
   AdManager,
   AdQueueLoader,
   AdsConsent,
   AdTrackingTransparencyStatus,
-  GADInitializationStatus,
-  GADNativeAdImageProps
+  type GADInitializationStatus,
+  type GADNativeAdImageProps
 } from "react-native-admanager-mobile-ads";
 import {
   CustomNativeAdContainer,

@@ -41,7 +41,6 @@ public class AdManagerMobileAdsPackage extends TurboReactPackage {
   public ReactModuleInfoProvider getReactModuleInfoProvider() {
     return () -> {
       final Map<String, ReactModuleInfo> moduleInfos = new HashMap<>();
-      boolean isTurboModule = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
       moduleInfos.put(
               AdManagerMobileAdsModule.NAME,
               new ReactModuleInfo(
@@ -51,7 +50,7 @@ public class AdManagerMobileAdsPackage extends TurboReactPackage {
                       false, // needsEagerInit
                       true, // hasConstants
                       false, // isCxxModule
-                      isTurboModule // isTurboModule
+                      true // isTurboModule
       ));
       moduleInfos.put(
         AdManagerMobileAdsConsentModule.NAME,
@@ -62,7 +61,7 @@ public class AdManagerMobileAdsPackage extends TurboReactPackage {
           false, // needsEagerInit
           true, // hasConstants
           false, // isCxxModule
-          isTurboModule // isTurboModule
+          true // isTurboModule
         ));
       return moduleInfos;
     };

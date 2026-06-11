@@ -1,13 +1,13 @@
 import React, { useCallback, useState } from "react";
 
-import { StyleProp, Text, View, ViewStyle } from "react-native";
+import { type StyleProp, Text, View, type ViewStyle } from "react-native";
 
 import {
-  AdAssets,
-  CustomNativeAdHookReturnType,
+  type AdAssets,
+  type AdQueueLoader,
+  type CustomNativeAdHookReturnType,
   PackageConfig,
-  useVisibleCustomNativeAd,
-  type AdQueueLoader
+  useVisibleCustomNativeAd
 } from "react-native-admanager-mobile-ads";
 import { VisibilityAwareView } from "react-native-visibility-aware-view";
 import { AdDebugView } from "./AdDebugView";

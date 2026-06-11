@@ -1,6 +1,9 @@
-import { TurboModule, TurboModuleRegistry } from "react-native";
-import { UnsafeObject } from "react-native/Libraries/Types/CodegenTypes";
-import { AdsConsentInfo } from "../UserMessagingPlatform";
+import {
+  TurboModuleRegistry,
+  type CodegenTypes,
+  type TurboModule
+} from "react-native";
+import type { AdsConsentInfo } from "../UserMessagingPlatform";
 
 export interface Spec extends TurboModule {
   reset(): void;
@@ -11,7 +14,9 @@ export interface Spec extends TurboModule {
   showPrivacyOptionsForm(): Promise<AdsConsentInfo>;
   getConsentInfo(): Promise<AdsConsentInfo>;
   loadAndShowConsentFormIfRequired(): Promise<AdsConsentInfo>;
-  requestInfoUpdate(options: UnsafeObject): Promise<AdsConsentInfo>;
+  requestInfoUpdate(
+    options: CodegenTypes.UnsafeObject
+  ): Promise<AdsConsentInfo>;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>(

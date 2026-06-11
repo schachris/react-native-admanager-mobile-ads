@@ -16,7 +16,7 @@ import { useNavigation } from "@react-navigation/native";
 import {
   AdQueueLoader,
   AdState,
-  GADNativeAdImageProps
+  type GADNativeAdImageProps
 } from "react-native-admanager-mobile-ads";
 
 import { CustomNativeAd } from "../components/CustomNativeAd";

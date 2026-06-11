@@ -76,7 +76,7 @@ export function ManagerScreen() {
 
   const [useATT, setUseATT] = React.useState(false);
 
-  const myAdRef = React.useRef<View>(null);
+  const myAdRef = React.useRef<React.ComponentRef<View>>(null);
 
   return (
     <View style={styles.container}>

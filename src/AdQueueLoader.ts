@@ -1,8 +1,7 @@
 import { AdLoader } from "./AdLoader";
 import { Queue } from "./Queue";
 import { PackageConfig, logInfo } from "./log";
-import { AdAssets } from "./spec/NativeAdManagerMobileAds";
-import type { AdSpecification, GADAdRequestOptions } from "./types";
+import type { AdAssets, AdSpecification, GADAdRequestOptions } from "./types";
 
 function guidGenerator() {
   var S4 = function () {

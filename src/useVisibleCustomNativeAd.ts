@@ -2,10 +2,9 @@ import { useEffect } from "react";
 
 import type { AdQueueLoader } from "./AdQueueLoader";
 import { logInfo } from "./log";
-import { AdAssets } from "./spec/NativeAdManagerMobileAds";
-import { AdState } from "./types";
+import { AdState, type AdAssets } from "./types";
 import {
-  CustomNativeAdHookReturnType,
+  type CustomNativeAdHookReturnType,
   useCustomNativeAd
 } from "./useCustomNativeAd";
 import { useFireAfterVisibilityDuration } from "./useFireAfterVisibilityDuration";

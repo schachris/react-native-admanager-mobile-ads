@@ -86,50 +86,6 @@ const {
 // ...
 ```
 
-## Testing
-
-### New Arch
-
-#### iOS
-
-```sh
-yarn
-cd example/ios
-RCT_NEW_ARCH_ENABLED=1 bundle exec pod install
-xcodebuild clean
-cd ../..
-# or one line
-yarn && cd example/ios && RCT_NEW_ARCH_ENABLED=1 bundle exec pod install && cd ../..
-yarn && cd example/ios && RCT_NEW_ARCH_ENABLED=0 bundle exec pod install && cd ../..
-
-# and then
-yarn example ios
-```
-
-#### Android
-
-Navigate to example/android/gradle.properties and set _newArchEnabled=true_
-then run
-
-```sh
-yarn clean
-yarn
-# and then
-yarn example android
-```
-
-##### generate Artifacts
-
-```sh
-cd ./example/android
-./gradlew generateCodegenArtifactsFromSchema
-cd ../../
-yarn example android
-
-# or
-cd ./example/android && ./gradlew generateCodegenArtifactsFromSchema && cd ../../ && yarn example android
-```
-
 ## European User Consent
 
 Under the Google EU User Consent Policy, you must make certain disclosures to your users in the European Economic Area (EEA) and obtain their consent to use cookies or other local storage, where legally required, and to use personal data (such as AdID) to serve ads. This policy reflects the requirements of the EU ePrivacy Directive and the General Data Protection Regulation (GDPR).
@@ -346,7 +302,9 @@ AdsConsent.reset();
 
 ## Contributing
 
-See the [contributing guide](CONTRIBUTING.md) to learn how to contribute to the repository and the development workflow.
+- [Development workflow](CONTRIBUTING.md#development-workflow)
+- [Sending a pull request](CONTRIBUTING.md#sending-a-pull-request)
+- [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## License
 

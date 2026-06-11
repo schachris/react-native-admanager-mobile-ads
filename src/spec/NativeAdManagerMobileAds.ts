@@ -1,58 +1,33 @@
 import type { TurboModule } from "react-native";
 import { TurboModuleRegistry } from "react-native";
 
-import { Int32, UnsafeObject } from "react-native/Libraries/Types/CodegenTypes";
-
-import { GADNativeAdImageProps } from "../types";
-
-export type AdAssets = { [key: string]: string | GADNativeAdImageProps };
-
-export type AdDetails<AdFormatType extends AdAssets = AdAssets> = {
-  formatId: string;
-  responseInfo: { [key: string]: Object };
-  assets: AdFormatType;
-  assetKeys: keyof AdFormatType;
-};
-
-enum AdState {
-  Error = -1,
-  Init = 0,
-  Loading = 1,
-  Received = 2,
-  Displaying = 3,
-  Impression = 4,
-  Clicked = 5,
-  Outdated = 6
-}
-
-export type AdLoaderDetails<AdFormatType extends AdAssets = AdAssets> = {
-  id: string;
-  adUnitId: string;
-  formatIds: string[];
-  state: AdState;
-  ad?: AdDetails<AdFormatType>;
-};
+import type { CodegenTypes } from "react-native";
 
 type LoaderDetails = {
   id: string;
   adUnitId: string;
   formatIds: string[];
-  state: AdState;
-  ad?: {
-    formatId: string;
-    responseInfo: { [key: string]: Object };
-    assets: AdAssets;
-    assetKeys: string[];
-  };
+  state: CodegenTypes.Int32;
+  ad?: CodegenTypes.UnsafeObject;
+  // {
+  //   formatId: string;
+  //   responseInfo: { [key: string]: Object };
+  //   assets: AdAssets;
+  //   assetKeys: string[];
+  // };
 };
 
 export interface Spec extends TurboModule {
   start(): void;
   clearAll(): void;
-  startWithCallback(callback: (status: UnsafeObject) => void): void;
+  startWithCallback(
+    callback: (status: CodegenTypes.UnsafeObject) => void
+  ): void;
   setTestDeviceIds(testDeviceIds: ReadonlyArray<string>): void;
 
-  requestAdTrackingTransparency(callback: (status: Int32) => void): void;
+  requestAdTrackingTransparency(
+    callback: (status: CodegenTypes.Int32) => void
+  ): void;
   requestAdTrackingTransparencyBeforeAdLoad(shouldRequestATT: boolean): void;
 
   setCustomDefaultClickHandler(): Promise<void>;
@@ -77,7 +52,7 @@ export interface Spec extends TurboModule {
   }): Promise<LoaderDetails>;
   loadRequest(
     adLoaderId: string,
-    options: UnsafeObject
+    options: CodegenTypes.UnsafeObject
   ): Promise<LoaderDetails & { targeting: Object }>;
 
   removeAdLoader(loaderId: string): Promise<ReadonlyArray<string>>;
@@ -88,7 +63,7 @@ export interface Spec extends TurboModule {
   setIsDisplayingForLoader(loaderId: string): Promise<LoaderDetails>;
   setIsDisplayingOnViewForLoader(
     loaderId: string,
-    viewTag: Int32
+    viewTag: CodegenTypes.Int32
   ): Promise<LoaderDetails>;
   makeLoaderOutdated(loaderId: string): Promise<LoaderDetails>;
   destroyLoader(loaderId: string): Promise<LoaderDetails>;

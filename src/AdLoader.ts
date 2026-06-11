@@ -1,13 +1,11 @@
 import { AdManager } from "./AdManager";
 import { PackageConfig, logInfo } from "./log";
-import type {
-  AdAssets,
-  AdLoaderDetails
-} from "./spec/NativeAdManagerMobileAds";
 import {
   AdState,
   type AdSpecification,
-  type GADAdRequestOptions
+  type GADAdRequestOptions,
+  type AdAssets,
+  type AdLoaderDetails
 } from "./types";
 import { adStateToString } from "./utils";
 
@@ -168,7 +166,9 @@ export class AdLoader<
     try {
       await AdManager.destroyLoader<AdFormatType>(this.getRequestId()!);
       await AdManager.removeAdLoader(this.getRequestId()!);
-    } catch (e) {}
+    } catch (e) {
+      console.warn("Destroy error", e);
+    }
   }
 
   getRequestId() {

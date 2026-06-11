@@ -9,16 +9,16 @@ import {
 } from "../utils";
 import {
   AdsConsentDebugGeography,
-  AdsConsentInfo,
-  AdsConsentInfoOptions,
-  AdsConsentInterface,
+  type AdsConsentInfo,
+  type AdsConsentInfoOptions,
+  type AdsConsentInterface,
   AdsConsentPurposes,
   AdsConsentSpecialFeatures,
-  AdsConsentUserChoices
+  type AdsConsentUserChoices
 } from "./types";
 
 import { Platform } from "react-native";
-import { Spec } from "../spec/NativeAdManagerMobileAdsConsent";
+import type { Spec } from "../spec/NativeAdManagerMobileAdsConsent";
 
 const LINKING_ERROR =
   `The package 'react-native-admanager-mobile-ads' (AdConsent) doesn't seem to be linked. Make sure: \n\n` +

@@ -1,19 +1,17 @@
 import {
-  EmitterSubscription,
+  type EventSubscription,
   NativeEventEmitter,
   Platform,
   findNodeHandle
 } from "react-native";
 
-import type {
-  AdAssets,
-  AdLoaderDetails,
-  Spec
-} from "./spec/NativeAdManagerMobileAds";
+import type { Spec } from "./spec/NativeAdManagerMobileAds";
 import type {
   AdTrackingTransparencyStatus,
   GADAdRequestOptions,
-  GADInitializationStatus
+  GADInitializationStatus,
+  AdAssets,
+  AdLoaderDetails
 } from "./types";
 
 import AdManagerModule from "./spec/NativeAdManagerMobileAds";
@@ -37,28 +35,27 @@ export type CustomAdClickHandler = (
 ) => void;
 
 class AdManagerController {
-  private emitter: NativeEventEmitter;
-  private subscription: EmitterSubscription;
+  private emitter: NativeEventEmitter<{
+    onAdClicked: [AdLoaderDetails<any> & { assetKey: string }];
+  }>;
+  private subscription: EventSubscription;
   private customClickHandler: { [id: string]: CustomAdClickHandler } = {};
   private defaultClickHandler: CustomAdClickHandler | undefined = undefined;
   constructor() {
     this.emitter = new NativeEventEmitter(NativeAdManager as any);
 
     // Set up the event listener
-    this.subscription = this.emitter.addListener(
-      "onAdClicked",
-      (data: AdLoaderDetails<any> & { assetKey: string }) => {
-        // Handle the callback data here
-        if (data && data.id) {
-          const handler = this.customClickHandler[data.id];
-          if (handler) {
-            handler(data);
-          } else if (this.defaultClickHandler) {
-            this.defaultClickHandler(data);
-          }
+    this.subscription = this.emitter.addListener("onAdClicked", (data) => {
+      // Handle the callback data here
+      if (data && data.id) {
+        const handler = this.customClickHandler[data.id];
+        if (handler) {
+          handler(data);
+        } else if (this.defaultClickHandler) {
+          this.defaultClickHandler(data);
         }
       }
-    );
+    });
   }
 
   removeSubscription() {

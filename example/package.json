@@ -1,39 +1,37 @@
 {
   "name": "react-native-admanager-mobile-ads-example",
-  "version": "0.0.1",
-  "private": true,
+  "version": "1.0.0",
+  "main": "expo-router/entry",
   "scripts": {
-    "clear-watchman": "watchman watch-del-all",
-    "android": "yarn clear-watchman && react-native run-android",
-    "ios": "yarn clear-watchman && react-native run-ios",
-    "start": "react-native start",
-    "build:android": "react-native build-android --extra-params \"--no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a\"",
-    "build:ios": "react-native build-ios --scheme AdManagerMobileAdsExample --mode Debug --extra-params \"-sdk iphonesimulator CC=clang CPLUSPLUS=clang++ LD=clang LDPLUSPLUS=clang++ GCC_OPTIMIZATION_LEVEL=0 GCC_PRECOMPILE_PREFIX_HEADER=YES ASSETCATALOG_COMPILER_OPTIMIZATION=time DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO\""
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "clean": "rm -rf ios && rm -rf android",
+    "clean:all": "yarn clean && rm -rf node_modules",
+    "build:ios": "xcodebuild ONLY_ACTIVE_ARCH=YES -workspace ios/AdManagerMobileAdsExample.xcworkspace -UseNewBuildSystem=YES -scheme AdManagerMobileAdsExample -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build -quiet",
+    "build:android": "cd android && ./gradlew assembleDebug -DtestBuildType=debug -Dorg.gradle.jvmargs=-Xmx4g",
+    "build:web": "expo export --platform web",
+    "postinstall": "patch-package"
   },
   "dependencies": {
-    "@react-navigation/bottom-tabs": "^6.x",
-    "@react-navigation/native": "^6.x",
-    "@react-navigation/native-stack": "^6.x",
-    "react": "19.0.0",
-    "react-native": "0.78.2",
-    "react-native-safe-area-context": "^5.6.1",
-    "react-native-screens": "^4.15.4",
-    "react-native-visibility-aware-view": "^0.5.3"
+    "@expo/metro-runtime": "~55.0.11",
+    "expo": "~55.0.26",
+    "expo-constants": "~55.0.16",
+    "expo-linking": "~55.0.15",
+    "expo-router": "~55.0.16",
+    "expo-status-bar": "~55.0.6",
+    "react": "19.2.0",
+    "react-native": "0.83.6",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-screens": "~4.23.0",
+    "react-native-visibility-aware-view": "^0.6.0"
   },
+  "private": true,
   "devDependencies": {
-    "@babel/core": "^7.25.2",
-    "@babel/preset-env": "^7.25.3",
-    "@babel/runtime": "^7.25.0",
-    "@react-native-community/cli": "15.0.1",
-    "@react-native-community/cli-platform-android": "15.0.1",
-    "@react-native-community/cli-platform-ios": "15.0.1",
-    "@react-native/babel-preset": "0.78.2",
-    "@react-native/metro-config": "0.78.2",
-    "@react-native/typescript-config": "0.78.2",
-    "@types/react": "^19.0.0",
-    "react-native-builder-bob": "^0.40.13"
-  },
-  "engines": {
-    "node": ">=18"
+    "expo-dev-client": "~55.0.35",
+    "patch-package": "^8.0.1",
+    "react-native-builder-bob": "^0.42.1",
+    "react-native-monorepo-config": "^0.3.3"
   }
 }

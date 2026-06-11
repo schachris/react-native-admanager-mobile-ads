@@ -12,8 +12,8 @@ import {
 import {
   AdsConsent,
   AdsConsentDebugGeography,
-  AdsConsentInfo,
-  AdsConsentUserChoices
+  type AdsConsentInfo,
+  type AdsConsentUserChoices
 } from "react-native-admanager-mobile-ads";
 import { ListItem } from "../components/ListItem";
 

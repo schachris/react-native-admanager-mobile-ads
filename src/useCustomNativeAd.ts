@@ -3,8 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AdLoader } from "./AdLoader";
 import { AdQueueLoader } from "./AdQueueLoader";
 import { PackageConfig, logInfo } from "./log";
-import { AdAssets, AdDetails } from "./spec/NativeAdManagerMobileAds";
-import { AdState, type AdSpecification } from "./types";
+import {
+  AdState,
+  type AdSpecification,
+  type AdAssets,
+  type AdDetails
+} from "./types";
 import { adStateToString } from "./utils";
 
 export type AdLoading = {

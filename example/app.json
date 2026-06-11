@@ -1,4 +1,49 @@
 {
-  "name": "AdManagerMobileAdsExample",
-  "displayName": "AdManagerMobileAdsExample"
+  "expo": {
+    "name": "AdManagerMobileAds Example",
+    "slug": "react-native-admanager-mobile-ads-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "admangermobileads",
+    "platforms": ["ios", "android"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "admanagermobileads.example"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "admanagermobileads.example"
+    },
+    "plugins": [
+      [
+        "../plugin/app.plugin.js",
+        {
+          "ios": {
+            "asStaticFramework": true,
+            "GADApplicationIdentifier": "ca-app-pub-9945908553848709~4419769693",
+            "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you."
+          },
+          "android": {
+            "GADApplicationIdentifier": "ca-app-pub-9945908553848709~2148721779"
+          }
+        }
+      ],
+      "expo-router"
+    ]
+  }
 }
